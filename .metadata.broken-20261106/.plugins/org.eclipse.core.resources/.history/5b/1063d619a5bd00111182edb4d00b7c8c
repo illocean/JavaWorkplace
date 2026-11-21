@@ -1,7 +1,0 @@
-import java.util.List;
-import java.util.Map;
-
-public class U {
-    List<String> a;
-    Map<String,String> b;
-}

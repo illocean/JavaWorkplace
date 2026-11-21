@@ -77,3 +77,33 @@ sequenceDiagram
 ## Still missing / next step (not built on 26 Sept)
 
 Data lives in an in-memory `ArrayList`, so restarting the app wipes it. The `Repository` layer (the "DAO to the database" from `Notes.java`) is the natural next lesson — the Service already only talks to the interface, so a `EmployeeRepository` + real database can be dropped in without touching the Controller.
+---
+
+## Equipment feature (added 2026-11-08)
+
+All files under `src/main/java/com/pup/taguig/` following the existing Employee pattern (Request/Response DTO + `model`, `repository`, `service`, `service/impl`, `controller`):
+
+| Layer | Class |
+|---|---|
+| Entity | `model/Equipment.java` — `@Entity`, `@Id @GeneratedValue(IDENTITY) Long id`; `name`, `category`, `brand`, `int quantity`, `status`, `location` (all `@Column(nullable=false)`) |
+| DTO | `dto/EquipmentRequestDTO.java`, `dto/EquipmentResponseDTO.java` — same 7 fields |
+| Repository | `repository/EquipmentRepository.java` — `extends JpaRepository<Equipment, Long>` + `findByStatus(String)`, `findByQuantityLessThanEqual(int threshold)` |
+| Service | `service/EquipmentService.java` — getAllEquipment, addEquipment, getEquipmentById, updateEquipment, deleteEquipment, filterByStatus, getLowStockEquipment |
+| Impl | `service/impl/EquipmentServiceImpl.java` — `@Service`, constructor-injected repository; persists via `save`/`findById`/`delete`; missing id throws `ResponseStatusException(404)` |
+| Controller | `controller/EquipmentController.java` — `@RequestMapping("/equipment")` |
+
+Endpoints:
+
+| Verb | Route | Description |
+|---|---|---|
+| GET | `/equipment` | list all equipment |
+| POST | `/equipment` | create equipment (201 Created) |
+| GET | `/equipment/{id}` | search equipment by ID (404 if absent) |
+| PUT | `/equipment/{id}` | update equipment (404 if absent) |
+| DELETE | `/equipment/{id}` | delete equipment (204 No Content, 404 if absent) |
+| GET | `/equipment/status/{status}` | filter equipment by status |
+| GET | `/equipment/low-stock?threshold=10` | low-stock equipment (`quantity <= threshold`, default 10) |
+
+Example create body: `{ "name": "Laptop", "category": "Electronics", "brand": "Dell", "quantity": 5, "status": "Available", "location": "Room 101" }`
+
+Notes / defaults chosen (user away at implementation time): base path `/equipment` (singular, matching `/employees`); `status` is a free-text String; low-stock is `quantity <= threshold` with default threshold 10 (overridable via query param); new `POST` returns the saved entity so the generated id is included. Existing Employee/Student code untouched; project builds with 0 errors (8 warnings all pre-existing, none in the new files).

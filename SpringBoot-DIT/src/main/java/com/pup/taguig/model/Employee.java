@@ -20,9 +20,9 @@ public class Employee {
 	private String position;
 	
 	@Column(nullable = false)
-	private float salary;
+	private Double salary;
 	
-	public Employee(String name, String position, float salary) {
+	public Employee(String name, String position, Double salary) {
 		super();
 		this.name = name;
 		this.position = position;
@@ -53,11 +53,11 @@ public class Employee {
 		this.position = position;
 	}
 
-	public float getSalary() {
+	public Double getSalary() {
 		return salary;
 	}
 
-	public void setSalary(float salary) {
+	public void setSalary(Double salary) {
 		this.salary = salary;
 	}
 

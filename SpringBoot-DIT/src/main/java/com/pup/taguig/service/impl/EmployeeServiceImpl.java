@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +17,8 @@ import com.pup.taguig.service.EmployeeService;
 
 @Service
 public class EmployeeServiceImpl implements EmployeeService{
+	
+	private static final Logger LOGGER = LogManager.getLogger(EmployeeServiceImpl.class);
 	
 	private final EmployeeRepository repository;
 	
@@ -45,6 +49,7 @@ public class EmployeeServiceImpl implements EmployeeService{
 	}
 	
 	private EmployeeResponseDTO convertRequestToResponse(EmployeeRequestDTO request) {
+		
 		EmployeeResponseDTO response = new EmployeeResponseDTO();
 		
 		response.setId(request.getId());
@@ -58,6 +63,7 @@ public class EmployeeServiceImpl implements EmployeeService{
 
 	@Override
 	public EmployeeResponseDTO getEmployeeById(Long id) {
+		LOGGER.debug("----- start ----");
 		
 		//it retrieves data from database   
 		//                          select * from employees where id = ?
@@ -66,6 +72,8 @@ public class EmployeeServiceImpl implements EmployeeService{
 		
 		//converts object 'employee' to EmployeeResponseDTO'
 		EmployeeResponseDTO response = convertEmployeeToResponse(employee);
+		
+		LOGGER.debug("----- end ----");
 		return response;
 	}
 	

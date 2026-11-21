@@ -8,7 +8,7 @@ public class EmployeeResponseDTO {
 	private Long id;
 	private String name;
 	private String position;
-	private double salary;
+	private Double salary;
 	
 	public Long getId() {
 		return id;
@@ -28,14 +28,14 @@ public class EmployeeResponseDTO {
 	public void setPosition(String position) {
 		this.position = position;
 	}
-	public double getSalary() {
+	public Double getSalary() {
 		return salary;
 	}
-	public void setSalary(float salary) {
+	public void setSalary(Double salary) {
 		this.salary = salary;
 	}
 	
-	public EmployeeResponseDTO(Long id, String name, String position, float salary) {
+	public EmployeeResponseDTO(Long id, String name, String position, Double salary) {
 		super();
 		this.id = id;
 		this.name = name;

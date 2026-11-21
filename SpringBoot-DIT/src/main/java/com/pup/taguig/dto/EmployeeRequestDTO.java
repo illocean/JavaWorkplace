@@ -5,9 +5,9 @@ public class EmployeeRequestDTO {
 	private Long id;
 	private String name;
 	private String position;
-	private float salary;
+	private Double salary;
 	
-	public EmployeeRequestDTO(Long id, String name, String position, float salary) {
+	public EmployeeRequestDTO(Long id, String name, String position, Double salary) {
 		super();
 		this.id = id;
 		this.name = name;
@@ -39,11 +39,11 @@ public class EmployeeRequestDTO {
 		this.position = position;
 	}
 
-	public float getSalary() {
+	public Double getSalary() {
 		return salary;
 	}
 
-	public void setSalary(float salary) {
+	public void setSalary(Double salary) {
 		this.salary = salary;
 	}
 	
