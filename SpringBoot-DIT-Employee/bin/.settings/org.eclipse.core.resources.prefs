@@ -1,0 +1,13 @@
+eclipse.preferences.version=1
+encoding//src/main/java/com/pup/taguig/SpringBootDitEmployeeApplication.java=UTF-8
+encoding//src/main/java/com/pup/taguig/controller/EmployeeController.java=UTF-8
+encoding//src/main/java/com/pup/taguig/dto/EmployeeRequestDTO.java=UTF-8
+encoding//src/main/java/com/pup/taguig/dto/EmployeeResponseDTO.java=UTF-8
+encoding//src/main/java/com/pup/taguig/model/Employee.java=UTF-8
+encoding//src/main/java/com/pup/taguig/repository/EmployeeRepository.java=UTF-8
+encoding//src/main/java/com/pup/taguig/service/EmployeeService.java=UTF-8
+encoding//src/main/java/com/pup/taguig/service/impl/EmployeeServiceImpl.java=UTF-8
+encoding//src/main/resources/application.properties=UTF-8
+encoding//src/main/resources/log4j2.xml=UTF-8
+encoding/<project>=UTF-8
+encoding/pom.xml=UTF-8

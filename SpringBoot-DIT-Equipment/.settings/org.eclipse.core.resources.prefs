@@ -1,0 +1,13 @@
+eclipse.preferences.version=1
+encoding//src/main/java/com/pup/taguig/SpringBootDitEquipmentApplication.java=UTF-8
+encoding//src/main/java/com/pup/taguig/controller/EquipmentController.java=UTF-8
+encoding//src/main/java/com/pup/taguig/dto/EquipmentRequestDTO.java=UTF-8
+encoding//src/main/java/com/pup/taguig/dto/EquipmentResponseDTO.java=UTF-8
+encoding//src/main/java/com/pup/taguig/model/Equipment.java=UTF-8
+encoding//src/main/java/com/pup/taguig/repository/EquipmentRepository.java=UTF-8
+encoding//src/main/java/com/pup/taguig/service/EquipmentService.java=UTF-8
+encoding//src/main/java/com/pup/taguig/service/impl/EquipmentServiceImpl.java=UTF-8
+encoding//src/main/resources/application.properties=UTF-8
+encoding//src/main/resources/log4j2.xml=UTF-8
+encoding/<project>=UTF-8
+encoding/pom.xml=UTF-8

@@ -1,13 +1,43 @@
-2026-11-14T15:32:47.042+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : GET "/employees/2", parameters={}
-2026-11-14T15:32:47.044+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.pup.taguig.controller.EmployeeController#getEmployeeById(Long)
-2026-11-14T15:32:47.045+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] c.p.t.service.impl.EmployeeServiceImpl   : ----- start ----
-2026-11-14T15:32:47.046+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] o.s.orm.jpa.JpaTransactionManager        : Creating new transaction with name [org.springframework.data.jpa.repository.support.SimpleJpaRepository.findById]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
-2026-11-14T15:32:47.046+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] org.hibernate.orm.core                   : HHH006588: Opening session [tenant=null]
-2026-11-14T15:32:47.046+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] o.s.orm.jpa.JpaTransactionManager        : Opened new EntityManager [SessionImpl(960241207<open>)] for JPA transaction
-2026-11-14T15:32:47.048+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] o.s.jdbc.datasource.DataSourceUtils      : Setting JDBC Connection [HikariProxyConnection@939255648 wrapping com.mysql.cj.jdbc.ConnectionImpl@3d764641] read-only
-2026-11-14T15:32:47.049+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] org.hibernate.orm.core                   : HHH006583: Beginning transaction
-2026-11-14T15:32:47.051+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] o.s.orm.jpa.JpaTransactionManager        : Exposing JPA transaction as JDBC [org.springframework.orm.jpa.vendor.HibernateJpaDialect$HibernateConnectionHandle@33c47547]
-2026-11-14T15:32:47.052+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] org.hibernate.SQL                        : 
+2026-11-22T19:35:45.729+08:00  INFO 12536 --- [SpringBoot-DIT] [main] c.pup.taguig.SpringBootDitApplication    : Starting SpringBootDitApplication using Java 21.0.12.1 with PID 12536 (E:\EclipseIDE\eclipse-workspace\SpringBoot-DIT\target\classes started by aint phillip in E:\EclipseIDE\eclipse-workspace\SpringBoot-DIT)
+2026-11-22T19:35:45.753+08:00  INFO 12536 --- [SpringBoot-DIT] [main] c.pup.taguig.SpringBootDitApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-11-22T19:35:47.160+08:00  INFO 12536 --- [SpringBoot-DIT] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-22T19:35:47.265+08:00  INFO 12536 --- [SpringBoot-DIT] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 84 ms. Found 2 JPA repository interfaces.
+2026-11-22T19:35:48.117+08:00  INFO 12536 --- [SpringBoot-DIT] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-22T19:35:48.145+08:00  INFO 12536 --- [SpringBoot-DIT] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-22T19:35:48.146+08:00  INFO 12536 --- [SpringBoot-DIT] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-22T19:35:48.263+08:00  INFO 12536 --- [SpringBoot-DIT] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2371 ms
+2026-11-22T19:35:48.714+08:00  INFO 12536 --- [SpringBoot-DIT] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-22T19:35:48.815+08:00  INFO 12536 --- [SpringBoot-DIT] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-22T19:35:49.805+08:00  INFO 12536 --- [SpringBoot-DIT] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-22T19:35:49.877+08:00  INFO 12536 --- [SpringBoot-DIT] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-22T19:35:50.912+08:00  INFO 12536 --- [SpringBoot-DIT] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2f6e92ca
+2026-11-22T19:35:50.918+08:00  INFO 12536 --- [SpringBoot-DIT] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-22T19:35:51.528+08:00  INFO 12536 --- [SpringBoot-DIT] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/app_dev]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: app_dev/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-22T19:35:53.342+08:00  INFO 12536 --- [SpringBoot-DIT] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-22T19:35:53.561+08:00  INFO 12536 --- [SpringBoot-DIT] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-22T19:35:53.772+08:00  INFO 12536 --- [SpringBoot-DIT] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-22T19:35:55.021+08:00  INFO 12536 --- [SpringBoot-DIT] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-22T19:35:55.033+08:00  INFO 12536 --- [SpringBoot-DIT] [main] c.pup.taguig.SpringBootDitApplication    : Started SpringBootDitApplication in 10.372 seconds (process running for 11.832)
+2026-11-22T19:38:05.506+08:00  INFO 12536 --- [SpringBoot-DIT] [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-22T19:38:05.507+08:00  INFO 12536 --- [SpringBoot-DIT] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-22T19:38:05.512+08:00  INFO 12536 --- [SpringBoot-DIT] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
+2026-11-22T19:38:05.939+08:00  WARN 12536 --- [SpringBoot-DIT] [http-nio-8080-exec-2] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Unexpected character ('}' (code 125)): was expecting double-quote to start property name]
+2026-11-22T19:39:43.710+08:00  WARN 12536 --- [SpringBoot-DIT] [http-nio-8080-exec-3] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Unexpected character ('}' (code 125)): was expecting double-quote to start property name]
+2026-11-22T19:39:56.863+08:00  WARN 12536 --- [SpringBoot-DIT] [http-nio-8080-exec-5] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Unexpected character ('}' (code 125)): was expecting double-quote to start property name]
+2026-11-22T19:41:28.627+08:00  WARN 12536 --- [SpringBoot-DIT] [http-nio-8080-exec-1] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' is not supported]
+2026-11-22T19:41:32.058+08:00  WARN 12536 --- [SpringBoot-DIT] [http-nio-8080-exec-2] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' is not supported]
+2026-11-22T19:41:35.572+08:00 DEBUG 12536 --- [SpringBoot-DIT] [http-nio-8080-exec-3] org.hibernate.SQL                        : 
     select
         e1_0.id,
         e1_0.name,
@@ -17,183 +47,21 @@
         employee e1_0 
     where
         e1_0.id=?
-2026-11-14T15:32:47.053+08:00 TRACE 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [2]
-2026-11-14T15:32:47.056+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] o.s.orm.jpa.JpaTransactionManager        : Initiating transaction commit
-2026-11-14T15:32:47.056+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] o.s.orm.jpa.JpaTransactionManager        : Committing JPA transaction on EntityManager [SessionImpl(960241207<open>)]
-2026-11-14T15:32:47.056+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] org.hibernate.orm.core                   : HHH006584: Committing transaction
-2026-11-14T15:32:47.058+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] o.s.jdbc.datasource.DataSourceUtils      : Resetting read-only flag of JDBC Connection [HikariProxyConnection@939255648 wrapping com.mysql.cj.jdbc.ConnectionImpl@3d764641]
-2026-11-14T15:32:47.059+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] o.s.orm.jpa.JpaTransactionManager        : Closing JPA EntityManager after transaction
-2026-11-14T15:32:47.062+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] org.hibernate.session.metrics            : HHH000401: Logging session metrics:
-	1077900 ns acquiring 1 JDBC connections
-	0 ns releasing 0 JDBC connections
-	386800 ns preparing 1 JDBC statements
-	1897300 ns executing 1 JDBC statements
-	0 ns executing 0 JDBC batches
-	0 ns performing 0 second-level cache puts
-	0 ns performing 0 second-level cache hits
-	0 ns performing 0 second-level cache misses
-	0 ns executing 0 flushes (flushing a total of 0 entities and 0 collections)
-	0 ns executing 0 pre-partial-flushes
-	0 ns executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
-
-2026-11-14T15:32:47.062+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] c.p.t.service.impl.EmployeeServiceImpl   : ----- end ----
-2026-11-14T15:32:47.063+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
-2026-11-14T15:32:47.064+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Writing [com.pup.taguig.dto.EmployeeResponseDTO@5784918a]
-2026-11-14T15:32:47.067+08:00 DEBUG 7252 --- [SpringBoot-DIT] [http-nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2026-11-14T15:32:54.844+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(5)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(5)-172.23.16.1: accepted socket from [172.23.16.1:51858]
-2026-11-14T15:32:54.845+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(5)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(5)-172.23.16.1: (port 51763) op = 80
-2026-11-14T15:32:54.846+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(5)-172.23.16.1] javax.management.remote.rmi              : connectionId=rmi://172.23.16.1  1
-2026-11-14T15:33:04.533+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10/10, idle=10/10, active=0, waiting=0)
-2026-11-14T15:33:04.533+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool has sufficient level or currently being filled.
-2026-11-14T15:33:09.848+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(5)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(5)-172.23.16.1: (port 51763) connection closed
-2026-11-14T15:33:09.848+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(5)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(5)-172.23.16.1: close connection, socket: Socket[addr=/172.23.16.1,port=51858,localport=51763]
-2026-11-14T15:33:09.849+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(5)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(5)-172.23.16.1: socket close: Socket[addr=/172.23.16.1,port=51858,localport=51763]
-2026-11-14T15:33:18.194+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@3eb7e020 is alive
-2026-11-14T15:33:21.223+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@6f8ca6fa is alive
-2026-11-14T15:33:30.977+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@5e981f6f is alive
-2026-11-14T15:33:34.534+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10/10, idle=10/10, active=0, waiting=0)
-2026-11-14T15:33:34.535+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool has sufficient level or currently being filled.
-2026-11-14T15:33:43.355+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@5e765f3 is alive
-2026-11-14T15:33:44.259+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@3d764641 is alive
-2026-11-14T15:33:46.524+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@3af93a3e is alive
-2026-11-14T15:33:48.300+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@3e664f48 is alive
-2026-11-14T15:33:49.048+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@6ea2be79 is alive
-2026-11-14T15:33:54.867+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(6)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(6)-172.23.16.1: accepted socket from [172.23.16.1:51899]
-2026-11-14T15:33:54.869+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(6)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(6)-172.23.16.1: (port 51763) op = 80
-2026-11-14T15:33:54.869+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(6)-172.23.16.1] javax.management.remote.rmi              : connectionId=rmi://172.23.16.1  1
-2026-11-14T15:33:57.554+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@1fa51554 is alive
-2026-11-14T15:33:58.374+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@42346262 is alive
-2026-11-14T15:34:04.547+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10/10, idle=10/10, active=0, waiting=0)
-2026-11-14T15:34:04.547+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool has sufficient level or currently being filled.
-2026-11-14T15:34:09.872+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(6)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(6)-172.23.16.1: (port 51763) connection closed
-2026-11-14T15:34:09.873+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(6)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(6)-172.23.16.1: close connection, socket: Socket[addr=/172.23.16.1,port=51899,localport=51763]
-2026-11-14T15:34:09.874+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(6)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(6)-172.23.16.1: socket close: Socket[addr=/172.23.16.1,port=51899,localport=51763]
-2026-11-14T15:34:34.563+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10/10, idle=10/10, active=0, waiting=0)
-2026-11-14T15:34:34.563+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool has sufficient level or currently being filled.
-2026-11-14T15:34:54.868+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(7)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(7)-172.23.16.1: accepted socket from [172.23.16.1:51975]
-2026-11-14T15:34:54.873+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(7)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(7)-172.23.16.1: (port 51763) op = 80
-2026-11-14T15:34:54.874+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(7)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(7)-172.23.16.1: name = "[Ljava.rmi.server.ObjID;", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:34:54.875+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(7)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(7)-172.23.16.1: name = "java.rmi.dgc.Lease", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:34:54.876+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(7)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(7)-172.23.16.1: name = "java.rmi.dgc.VMID", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:34:54.876+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(7)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(7)-172.23.16.1: name = "[B", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:34:54.877+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(7)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(7)-172.23.16.1: name = "java.rmi.server.UID", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:34:54.918+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(8)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(8)-172.23.16.1: accepted socket from [172.23.16.1:51976]
-2026-11-14T15:34:54.921+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(8)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(8)-172.23.16.1: (port 51763) op = 80
-2026-11-14T15:34:54.940+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(8)-172.23.16.1] javax.management.remote.rmi              : connectionId=rmi://172.23.16.1  1
-2026-11-14T15:34:54.956+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@3eb7e020 is alive
-2026-11-14T15:34:59.486+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@6f8ca6fa is alive
-2026-11-14T15:35:04.565+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10/10, idle=10/10, active=0, waiting=0)
-2026-11-14T15:35:04.567+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool has sufficient level or currently being filled.
-2026-11-14T15:35:09.880+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(7)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(7)-172.23.16.1: (port 51763) connection closed
-2026-11-14T15:35:09.880+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(7)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(7)-172.23.16.1: close connection, socket: Socket[addr=/172.23.16.1,port=51975,localport=51763]
-2026-11-14T15:35:09.881+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(7)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(7)-172.23.16.1: socket close: Socket[addr=/172.23.16.1,port=51975,localport=51763]
-2026-11-14T15:35:14.162+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@5e981f6f is alive
-2026-11-14T15:35:24.891+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(8)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(8)-172.23.16.1: (port 51763) connection closed
-2026-11-14T15:35:24.893+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(8)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(8)-172.23.16.1: close connection, socket: Socket[addr=/172.23.16.1,port=51976,localport=51763]
-2026-11-14T15:35:24.894+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(8)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(8)-172.23.16.1: socket close: Socket[addr=/172.23.16.1,port=51976,localport=51763]
-2026-11-14T15:35:32.500+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@5e765f3 is alive
-2026-11-14T15:35:34.232+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@3d764641 is alive
-2026-11-14T15:35:34.580+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10/10, idle=10/10, active=0, waiting=0)
-2026-11-14T15:35:34.580+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool has sufficient level or currently being filled.
-2026-11-14T15:35:37.377+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@3af93a3e is alive
-2026-11-14T15:35:39.975+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@3e664f48 is alive
-2026-11-14T15:35:41.017+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@6ea2be79 is alive
-2026-11-14T15:35:54.072+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@1fa51554 is alive
-2026-11-14T15:35:54.938+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@42346262 is alive
-2026-11-14T15:35:54.955+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(9)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(9)-172.23.16.1: accepted socket from [172.23.16.1:51993]
-2026-11-14T15:35:54.959+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(9)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(9)-172.23.16.1: (port 51763) op = 80
-2026-11-14T15:35:54.959+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(9)-172.23.16.1] javax.management.remote.rmi              : connectionId=rmi://172.23.16.1  1
-2026-11-14T15:36:04.592+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10/10, idle=10/10, active=0, waiting=0)
-2026-11-14T15:36:04.595+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool has sufficient level or currently being filled.
-2026-11-14T15:36:09.963+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(9)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(9)-172.23.16.1: (port 51763) connection closed
-2026-11-14T15:36:09.963+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(9)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(9)-172.23.16.1: close connection, socket: Socket[addr=/172.23.16.1,port=51993,localport=51763]
-2026-11-14T15:36:09.964+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(9)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(9)-172.23.16.1: socket close: Socket[addr=/172.23.16.1,port=51993,localport=51763]
-2026-11-14T15:36:31.672+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@3eb7e020 is alive
-2026-11-14T15:36:34.610+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10/10, idle=10/10, active=0, waiting=0)
-2026-11-14T15:36:34.611+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool has sufficient level or currently being filled.
-2026-11-14T15:36:37.737+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@6f8ca6fa is alive
-2026-11-14T15:36:54.971+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(10)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(10)-172.23.16.1: accepted socket from [172.23.16.1:52010]
-2026-11-14T15:36:54.977+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(10)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(10)-172.23.16.1: (port 51763) op = 80
-2026-11-14T15:36:54.977+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(10)-172.23.16.1] javax.management.remote.rmi              : connectionId=rmi://172.23.16.1  1
-2026-11-14T15:36:57.341+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@5e981f6f is alive
-2026-11-14T15:37:04.617+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10/10, idle=10/10, active=0, waiting=0)
-2026-11-14T15:37:04.617+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool has sufficient level or currently being filled.
-2026-11-14T15:37:09.982+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(10)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(10)-172.23.16.1: (port 51763) connection closed
-2026-11-14T15:37:09.982+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(10)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(10)-172.23.16.1: close connection, socket: Socket[addr=/172.23.16.1,port=52010,localport=51763]
-2026-11-14T15:37:09.982+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(10)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(10)-172.23.16.1: socket close: Socket[addr=/172.23.16.1,port=52010,localport=51763]
-2026-11-14T15:37:21.646+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@5e765f3 is alive
-2026-11-14T15:37:24.205+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@3d764641 is alive
-2026-11-14T15:37:28.201+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@3af93a3e is alive
-2026-11-14T15:37:31.915+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@3e664f48 is alive
-2026-11-14T15:37:32.979+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@6ea2be79 is alive
-2026-11-14T15:37:34.624+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10/10, idle=10/10, active=0, waiting=0)
-2026-11-14T15:37:34.624+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool has sufficient level or currently being filled.
-2026-11-14T15:37:50.612+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@1fa51554 is alive
-2026-11-14T15:37:51.493+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@42346262 is alive
-2026-11-14T15:37:54.999+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(11)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(11)-172.23.16.1: accepted socket from [172.23.16.1:52083]
-2026-11-14T15:37:55.004+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(11)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(11)-172.23.16.1: (port 51763) op = 80
-2026-11-14T15:37:55.005+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(11)-172.23.16.1] javax.management.remote.rmi              : connectionId=rmi://172.23.16.1  1
-2026-11-14T15:38:04.628+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10/10, idle=10/10, active=0, waiting=0)
-2026-11-14T15:38:04.638+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool has sufficient level or currently being filled.
-2026-11-14T15:38:08.385+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@3eb7e020 is alive
-2026-11-14T15:38:10.006+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(11)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(11)-172.23.16.1: (port 51763) connection closed
-2026-11-14T15:38:10.007+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(11)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(11)-172.23.16.1: close connection, socket: Socket[addr=/172.23.16.1,port=52083,localport=51763]
-2026-11-14T15:38:10.009+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(11)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(11)-172.23.16.1: socket close: Socket[addr=/172.23.16.1,port=52083,localport=51763]
-2026-11-14T15:38:15.995+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - keepalive: connection com.mysql.cj.jdbc.ConnectionImpl@6f8ca6fa is alive
-2026-11-14T15:38:34.645+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10/10, idle=10/10, active=0, waiting=0)
-2026-11-14T15:38:34.646+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool has sufficient level or currently being filled.
-2026-11-14T15:38:37.284+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(12)-172.23.16.1: accepted socket from [172.23.16.1:52088]
-2026-11-14T15:38:37.321+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(12)-172.23.16.1: (port 51763) op = 80
-2026-11-14T15:38:37.322+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(12)-172.23.16.1: name = "[Ljava.rmi.server.ObjID;", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:38:37.323+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(12)-172.23.16.1: name = "java.rmi.server.ObjID", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:38:37.324+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(12)-172.23.16.1: name = "java.rmi.server.UID", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:38:37.326+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(12)-172.23.16.1: name = "java.rmi.dgc.Lease", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:38:37.331+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(12)-172.23.16.1: name = "java.rmi.dgc.VMID", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:38:37.333+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(12)-172.23.16.1: name = "[B", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:38:37.336+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(12)-172.23.16.1: (port 51763) op = 80
-2026-11-14T15:38:37.373+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(12)-172.23.16.1: (port 51763) op = 80
-2026-11-14T15:38:37.374+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(12)-172.23.16.1: name = "[Ljava.rmi.server.ObjID;", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:38:37.375+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(12)-172.23.16.1: name = "java.rmi.server.ObjID", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:38:37.377+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(12)-172.23.16.1: name = "java.rmi.server.UID", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:38:37.381+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(12)-172.23.16.1: name = "java.rmi.dgc.Lease", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:38:37.790+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(12)-172.23.16.1: name = "java.rmi.dgc.VMID", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:38:37.791+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(12)-172.23.16.1: name = "[B", codebase = "", defaultLoader = jdk.internal.loader.ClassLoaders$PlatformClassLoader@1a436716
-2026-11-14T15:38:37.796+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(12)-172.23.16.1: (port 51763) op = 84
-2026-11-14T15:38:37.800+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(12)-172.23.16.1: (port 51763) op = 80
-2026-11-14T15:38:37.812+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.transport.tcp                    : RMI TCP Connection(12)-172.23.16.1: (port 51763) op = 80
-2026-11-14T15:38:37.814+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(12)-172.23.16.1: name = "javax.management.ObjectName", codebase = ""
-2026-11-14T15:38:37.820+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] sun.rmi.loader                           : RMI TCP Connection(12)-172.23.16.1: name = "java.rmi.MarshalledObject", codebase = ""
-2026-11-14T15:38:37.923+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] javax.management.remote.rmi              : connectionId=rmi://172.23.16.1  2 unwrapping params with MBean extended ClassLoader.
-2026-11-14T15:38:37.981+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] javax.management.remote.rmi              : connectionId=rmi://172.23.16.1  2, name=org.springframework.boot:type=Admin,name=SpringApplication, operationName=shutdown, signature=null
-2026-11-14T15:38:38.003+08:00  INFO 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] inMXBeanRegistrar$SpringApplicationAdmin : Application shutdown requested.
-2026-11-14T15:38:38.021+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed from ACCEPTING_TRAFFIC to REFUSING_TRAFFIC
-2026-11-14T15:38:38.025+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] ConfigServletWebServerApplicationContext : Closing org.springframework.boot.web.server.servlet.context.AnnotationConfigServletWebServerApplicationContext@6e005dc9, started on Sat Nov 14 15:29:56 CST 2026
-2026-11-14T15:38:38.290+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] o.s.c.support.DefaultLifecycleProcessor  : Stopping beans in phase 2147482623
-2026-11-14T15:38:38.330+08:00  INFO 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-14T15:38:38.420+08:00  INFO 7252 --- [SpringBoot-DIT] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2026-11-14T15:38:38.422+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] o.s.c.support.DefaultLifecycleProcessor  : Stopping beans in phase 2147481599
-2026-11-14T15:38:38.423+08:00 DEBUG 7252 --- [SpringBoot-DIT] [tomcat-shutdown] o.s.c.support.DefaultLifecycleProcessor  : Bean 'webServerGracefulShutdown' completed its stop procedure
-2026-11-14T15:38:38.465+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] o.s.c.support.DefaultLifecycleProcessor  : Bean 'webServerStartStop' completed its stop procedure
-2026-11-14T15:38:38.467+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] o.s.c.support.DefaultLifecycleProcessor  : Stopping beans in phase 1073741823
-2026-11-14T15:38:38.468+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] o.s.c.support.DefaultLifecycleProcessor  : Bean 'applicationTaskExecutor' completed its stop procedure
-2026-11-14T15:38:38.469+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] o.s.c.support.DefaultLifecycleProcessor  : Stopping beans in phase -2147483647
-2026-11-14T15:38:38.481+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] o.s.c.support.DefaultLifecycleProcessor  : Bean 'springBootLoggingLifecycle' completed its stop procedure
-2026-11-14T15:38:38.507+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] o.s.j.e.a.AnnotationMBeanExporter        : Unregistering JMX-exposed beans on shutdown
-2026-11-14T15:38:38.968+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] o.s.j.e.a.AnnotationMBeanExporter        : Unregistering JMX-exposed beans
-2026-11-14T15:38:38.983+08:00  INFO 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-14T15:38:38.988+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] org.hibernate.orm.factory                : HHH90020005: Closing factory [ec56ede3-208b-4791-9aab-9ad1f52a6e7b]
-2026-11-14T15:38:39.079+08:00  INFO 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-14T15:38:39.079+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Before shutdown stats (total=10/10, idle=10/10, active=0, waiting=0)
-2026-11-14T15:38:39.099+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:connection-closer] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Closing connection com.mysql.cj.jdbc.ConnectionImpl@3d764641: (connection evicted)
-2026-11-14T15:38:39.171+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:connection-closer] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Closing connection com.mysql.cj.jdbc.ConnectionImpl@1fa51554: (connection evicted)
-2026-11-14T15:38:39.184+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:connection-closer] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Closing connection com.mysql.cj.jdbc.ConnectionImpl@5e981f6f: (connection evicted)
-2026-11-14T15:38:39.196+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:connection-closer] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Closing connection com.mysql.cj.jdbc.ConnectionImpl@6f8ca6fa: (connection evicted)
-2026-11-14T15:38:39.199+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:connection-closer] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Closing connection com.mysql.cj.jdbc.ConnectionImpl@3eb7e020: (connection evicted)
-2026-11-14T15:38:39.202+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:connection-closer] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Closing connection com.mysql.cj.jdbc.ConnectionImpl@3af93a3e: (connection evicted)
-2026-11-14T15:38:39.209+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:connection-closer] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Closing connection com.mysql.cj.jdbc.ConnectionImpl@3e664f48: (connection evicted)
-2026-11-14T15:38:39.213+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:connection-closer] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Closing connection com.mysql.cj.jdbc.ConnectionImpl@5e765f3: (connection evicted)
-2026-11-14T15:38:39.217+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:connection-closer] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Closing connection com.mysql.cj.jdbc.ConnectionImpl@6ea2be79: (connection evicted)
-2026-11-14T15:38:39.220+08:00 DEBUG 7252 --- [SpringBoot-DIT] [HikariPool-1:connection-closer] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Closing connection com.mysql.cj.jdbc.ConnectionImpl@42346262: (connection evicted)
-2026-11-14T15:38:39.222+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - After  shutdown stats (total=0/10, idle=0/10, active=0, waiting=0)
-2026-11-14T15:38:39.222+08:00  INFO 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-11-14T15:38:39.227+08:00 DEBUG 7252 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.23.16.1] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2026-11-22T19:41:35.584+08:00 TRACE 12536 --- [SpringBoot-DIT] [http-nio-8080-exec-3] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [2]
+2026-11-22T19:43:55.534+08:00 DEBUG 12536 --- [SpringBoot-DIT] [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        e1_0.id,
+        e1_0.name,
+        e1_0.position,
+        e1_0.salary 
+    from
+        employee e1_0 
+    where
+        e1_0.name=?
+2026-11-22T19:43:55.535+08:00 TRACE 12536 --- [SpringBoot-DIT] [http-nio-8080-exec-9] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [Laptop]
+2026-11-22T19:46:12.712+08:00  INFO 12536 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.22.176.1] inMXBeanRegistrar$SpringApplicationAdmin : Application shutdown requested.
+2026-11-22T19:46:12.723+08:00  INFO 12536 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.22.176.1] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-22T19:46:12.751+08:00  INFO 12536 --- [SpringBoot-DIT] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-22T19:46:12.771+08:00  INFO 12536 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.22.176.1] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-22T19:46:12.780+08:00  INFO 12536 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.22.176.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-22T19:46:12.827+08:00  INFO 12536 --- [SpringBoot-DIT] [RMI TCP Connection(12)-172.22.176.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

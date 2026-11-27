@@ -18,7 +18,7 @@ public class TryPre {
 		if (file == null) return;
 
 		//createDirs(file);
-		//lists(file);
+		lists(file);
 		//deleteDirs(file);
 		//attributes();
 		//rename(file);
