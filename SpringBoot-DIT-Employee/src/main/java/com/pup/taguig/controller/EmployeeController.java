@@ -31,14 +31,11 @@ public class EmployeeController {
 
 	@PostMapping
 	public EmployeeResponseDTO addEmployee(@RequestBody EmployeeRequestDTO request) {
-
 		return employeeService.addEmployee(request);
 	}
 
-
 	@GetMapping("/{id}")
 	public EmployeeResponseDTO getEmployeeById(@PathVariable Long id) {
-
 		return employeeService.getEmployeeById(id);
 	}
 

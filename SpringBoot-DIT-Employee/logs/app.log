@@ -1,0 +1,37 @@
+2026-11-28T06:45:38.008+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] c.p.t.SpringBootDitEmployeeApplication   : Starting SpringBootDitEmployeeApplication using Java 21.0.12.1 with PID 17876 (E:\EclipseIDE\eclipse-workspace\SpringBoot-DIT-Employee\target\classes started by aint phillip in E:\EclipseIDE\eclipse-workspace\SpringBoot-DIT-Employee)
+2026-11-28T06:45:38.016+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] c.p.t.SpringBootDitEmployeeApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-11-28T06:45:39.783+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-28T06:45:39.897+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 91 ms. Found 1 JPA repository interface.
+2026-11-28T06:45:40.813+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-28T06:45:40.840+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-28T06:45:40.840+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-28T06:45:40.960+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2792 ms
+2026-11-28T06:45:41.312+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-28T06:45:41.444+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-28T06:45:42.700+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-28T06:45:42.795+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-28T06:45:43.894+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1d622556
+2026-11-28T06:45:43.898+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-28T06:45:44.537+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/app_dev]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: app_dev/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-28T06:45:46.725+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-28T06:45:46.942+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-28T06:45:47.192+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-28T06:45:48.929+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-28T06:45:48.957+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [main] c.p.t.SpringBootDitEmployeeApplication   : Started SpringBootDitEmployeeApplication in 11.918 seconds (process running for 13.821)
+2026-11-28T08:03:50.381+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [RMI TCP Connection(79)-172.22.176.1] inMXBeanRegistrar$SpringApplicationAdmin : Application shutdown requested.
+2026-11-28T08:03:50.604+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [RMI TCP Connection(79)-172.22.176.1] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-28T08:03:50.670+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-28T08:03:50.720+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [RMI TCP Connection(79)-172.22.176.1] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-28T08:03:50.791+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [RMI TCP Connection(79)-172.22.176.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-28T08:03:50.820+08:00  INFO 17876 --- [SpringBoot-DIT-Employee] [RMI TCP Connection(79)-172.22.176.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

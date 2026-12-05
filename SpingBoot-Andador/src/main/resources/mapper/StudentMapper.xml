@@ -3,10 +3,24 @@
 
 <mapper namespace = "com.pup.taguig.repository.StudentMapper">
 
-	<insert id="insertStudent" useGeneratedKeys="true" keyProperty="id">
+<!-- 
+	property id and column id are important
 	
-		INSERT INTO students
-			(student_id,
+	manual map, this column kanino papapuntahin sa model. 
+	pagdating sa model ang sasalo sa attribute class ay model din
+-->
+	<resultMap id="studentMap" type="com.pup.taguig.model.Student">
+		<id property="id" column="id"/>
+		<result property="studentNum" column="student_number"/>
+		<result property="firstName" column="first_name"/>
+		<result property="lastName" column="last_name"/>
+		<result property="middleName" column="middle_name"/>
+		<result property="birthDate" column="birth_date"/>
+	</resultMap>
+	
+	<insert id="addStudent" useGeneratedKeys="true" keyProperty="id">
+		INSERT INTO student
+			(student_number,
 			first_name,
 			last_name,
 			middle_name,
@@ -16,11 +30,30 @@
 			#{firstName},
 			#{lastName},
 			#{middleName},
-			#{birthday})
-			
-	
+			#{birthDate})
 	</insert>
-
+	
+	<select id="retrieveAllStudents" resultMap="studentMap">
+		SELECT * 
+			FROM student;
+	</select>
+	
+	<!-- assignments-->
+	<update id="updateStudent">
+		UPDATE student SET 
+			first_name=#{firstName}, 
+			last_name=#{lastName}, 
+			middle_name=#{middleName}, 
+			birth_date=#{birthDate}
+	 	WHERE 
+	 		student_number=#{studentNum};
+	</update>
+	
+	<delete id="deleteStudentByStudentNum">
+		DELETE FROM student WHERE 
+			student_number = #{studentNum};
+	</delete>
+	
 </mapper>
 
 

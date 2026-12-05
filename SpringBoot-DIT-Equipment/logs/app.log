@@ -1,0 +1,21 @@
+2026-11-28T22:17:48.052+08:00  INFO 15600 --- [SpringBoot-DIT-Equipment] [main] c.p.t.SpringBootDitEquipmentApplication  : Starting SpringBootDitEquipmentApplication using Java 21.0.12.1 with PID 15600 (E:\EclipseIDE\eclipse-workspace\SpringBoot-DIT-Equipment\target\classes started by aint phillip in E:\EclipseIDE\eclipse-workspace\SpringBoot-DIT-Equipment)
+2026-11-28T22:17:48.067+08:00  INFO 15600 --- [SpringBoot-DIT-Equipment] [main] c.p.t.SpringBootDitEquipmentApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-28T22:17:51.578+08:00  INFO 15600 --- [SpringBoot-DIT-Equipment] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-28T22:17:51.808+08:00  INFO 15600 --- [SpringBoot-DIT-Equipment] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 183 ms. Found 1 JPA repository interface.
+2026-11-28T22:17:55.743+08:00  INFO 15600 --- [SpringBoot-DIT-Equipment] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: AotMetamodel]
+2026-11-28T22:17:55.965+08:00  INFO 15600 --- [SpringBoot-DIT-Equipment] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-28T22:17:57.285+08:00  INFO 15600 --- [SpringBoot-DIT-Equipment] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-28T22:17:57.390+08:00  INFO 15600 --- [SpringBoot-DIT-Equipment] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [undefined/unknown]
+	Database driver: undefined/unknown
+	Database dialect: SpringDataJpaAotDialect
+	Database version: 0.0
+	Default catalog/schema: unknown/unknown
+	Autocommit mode: undefined/unknown
+	Isolation level: <unknown>
+	JDBC fetch size: undefined/unknown
+	Pool: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-28T22:17:59.443+08:00  INFO 15600 --- [SpringBoot-DIT-Equipment] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-28T22:18:02.856+08:00  INFO 15600 --- [SpringBoot-DIT-Equipment] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.

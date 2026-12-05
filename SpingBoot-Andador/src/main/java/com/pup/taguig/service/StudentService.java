@@ -10,4 +10,8 @@ public interface StudentService {
 	public List<StudentResponseDTO> retrieveAllStudents();
 	
 	public Long addStudent(StudentRequestDTO request);
+	
+	public Long deleteStudentByStudentNum(Long studentNum);
+	
+	public Long updateStudent(Long studentNum, StudentRequestDTO request);
 }

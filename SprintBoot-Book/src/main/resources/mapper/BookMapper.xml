@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace = "com.pup.taguig.repository.BookMapper">
+
+	<resultMap id="bookMap" type="com.pup.taguig.model.Book">
+		<id property="id" column="id"/>
+		<result property="isbn" column="isbn"/>
+		<result property="title" column="title"/>
+		<result property="author" column="author"/>
+		<result property="price" column="price"/>
+		<result property="publishedOn" column="published_on"/>
+		<result property="quantity" column="quantity"/>
+	</resultMap>
+	
+	<insert id="addBook" useGeneratedKeys="true" keyProperty="id">
+		INSERT INTO book
+			(isbn,
+			title,
+			author,
+			price,
+			published_on,
+			quantity) 
+		VALUES (
+			#{isbn},
+			#{title},
+			#{author},
+			#{price},
+			#{publishedOn},
+			#{quantity})
+	</insert>
+	
+	<select id="retrieveAllBooks" resultMap="bookMap">
+		SELECT * 
+			FROM book;
+	</select>
+	
+	<select id="retrieveBookById" resultMap="bookMap">
+		SELECT * 
+			FROM book
+			WHERE id = #{id};
+	</select>
+	
+	<update id="updateBook">
+		UPDATE book SET 
+			isbn=#{isbn}, 
+			title=#{title}, 
+			author=#{author}, 
+			price=#{price}, 
+			published_on=#{publishedOn}, 
+			quantity=#{quantity}
+	 	WHERE 
+	 		id=#{id};
+	</update>
+	
+	<delete id="deleteBookById">
+		DELETE FROM book WHERE 
+			id = #{id};
+	</delete>
+	
+	<select id="countByIsbn" resultType="int">
+		SELECT COUNT(*)
+			FROM book
+			WHERE isbn = #{isbn};
+	</select>
+	
+	<select id="countByIsbnExcludingId" resultType="int">
+		SELECT COUNT(*)
+			FROM book
+			WHERE isbn = #{isbn} AND id &lt;&gt; #{id};
+	</select>
+	
+</mapper>

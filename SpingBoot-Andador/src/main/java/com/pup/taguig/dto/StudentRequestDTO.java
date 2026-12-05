@@ -1,6 +1,8 @@
 package com.pup.taguig.dto;
 
-import java.util.Date;
+import java.time.LocalDate;
+
+import org.springframework.format.annotation.DateTimeFormat;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,5 +17,6 @@ public class StudentRequestDTO {
 	private String firstName;
 	private String lastName;
 	private String middleName;
-	private Date birthday;
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
+	private LocalDate birthDate;
 }

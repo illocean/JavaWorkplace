@@ -1,5 +1,6 @@
 package com.pup.taguig.model;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 import lombok.Getter;
@@ -14,5 +15,5 @@ public class Student {
 	private String firstName;
 	private String lastName;
 	private String middleName;
-	private Date birthday;
+	private LocalDate birthDate;
 }
