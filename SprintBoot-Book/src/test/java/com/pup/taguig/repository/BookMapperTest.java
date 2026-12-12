@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -18,10 +19,20 @@ public class BookMapperTest {
 
 	@Autowired
 	BookMapper bookMapper;
-
+	
+	Book inserted;
+	
+	@AfterEach
+	public void cleanup() {
+		if (inserted != null && inserted.getId() != null) {
+			bookMapper.deleteBookById(inserted.getId());
+		}
+	}
+	
 	@Test
 	public void addAndRetrieveBook() {
 		Book book = new Book();
+		inserted = book;
 		
 		book.setIsbn("978-971-0001");
 		book.setTitle("Noli Me Tangere");
@@ -44,6 +55,7 @@ public class BookMapperTest {
 		assertEquals(1, all.size());
 		
 		bookMapper.deleteBookById(book.getId());
+		inserted = null;
 		
 		assertNull(bookMapper.retrieveBookById(book.getId()));
 	}
