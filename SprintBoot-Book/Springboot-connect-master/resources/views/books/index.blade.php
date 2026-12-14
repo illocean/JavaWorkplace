@@ -137,6 +137,11 @@
             font-weight: 600;
         }
 
+        .card-actions {
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+        }
+
         @keyframes arrive {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
@@ -164,14 +169,26 @@
 </head>
 <body>
     <main class="container catalog-shell">
-        <header class="d-flex align-items-center gap-3 mb-5">
+        <header class="d-flex align-items-center gap-3 mb-4">
             <div class="brand-mark" aria-hidden="true">B</div>
-            <div>
+            <div class="me-auto">
                 <p class="eyebrow">BOOK COLLECTION</p>
                 <h1 class="page-title">Bookshelf</h1>
+                <p class="collection-count mb-0 mt-1">{{ count($books) }} {{ \Illuminate\Support\Str::plural('title', count($books)) }}</p>
             </div>
-            <p class="collection-count ms-auto mb-0">{{ count($books) }} {{ \Illuminate\Support\Str::plural('title', count($books)) }}</p>
+            <a href="{{ route('books.create') }}" class="btn btn-success">Add book</a>
         </header>
+
+        <form method="GET" action="{{ route('books.search') }}" class="mb-4">
+            <div class="input-group">
+                <input type="search" name="author" class="form-control" placeholder="Search by author..." value="{{ request('author') }}" required>
+                <button type="submit" class="btn btn-success">Search</button>
+                <a href="{{ route('books.index') }}" class="btn btn-outline-secondary">Clear</a>
+            </div>
+            @error('author')
+                <div class="text-danger small mt-1">{{ $message }}</div>
+            @enderror
+        </form>
 
         <section class="row row-cols-1 row-cols-md-2 g-4" aria-label="Books">
             @forelse ($books as $book)
@@ -203,6 +220,11 @@
                                     <dd class="fact-value">{{ $book['quantity'] }} copies</dd>
                                 </div>
                             </dl>
+
+                            <div class="card-actions d-flex gap-2">
+                                <a href="{{ route('books.show', $book['id']) }}" class="btn btn-sm btn-outline-secondary">View</a>
+                                <a href="{{ route('books.edit', $book['id']) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                            </div>
                         </div>
                     </div>
                 </article>
