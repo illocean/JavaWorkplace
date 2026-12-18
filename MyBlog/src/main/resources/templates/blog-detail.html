@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${blog.title()})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar('blogs')}"></header>
+<main class="container">
+    <div class="page-head">
+        <div>
+            <a class="back-link" th:href="@{/blogs}">&larr; Back to blogs</a>
+        </div>
+        <div class="head-actions">
+            <a class="btn btn-secondary" th:href="@{/blogs/{id}/edit(id=${blog.id()})}">Edit</a>
+            <button type="button" class="btn btn-danger" data-delete-trigger
+                    data-delete-type="blog" data-delete-mode="soft" data-flash="Blog moved to trash" data-redirect="/blogs"
+                    th:attr="data-delete-url=@{/api/blogs/{id}(id=${blog.id()})},data-delete-name=${blog.title()}">Delete</button>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <article class="card blog-detail">
+        <h1 class="blog-title" th:text="${blog.title()}">Blog title</h1>
+        <div class="blog-meta">
+            <span class="meta-author" th:text="${blog.authorName()}">Jane Doe</span>
+            <th:block th:if="${blog.categoryName() != null}">
+                <span class="meta-sep" aria-hidden="true">&middot;</span>
+                <span class="category-label" th:text="${blog.categoryName()}">Technology</span>
+            </th:block>
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span th:text="${dateLabel}">Dec 12, 2026</span>
+            <span class="detail-tags" th:if="${!#lists.isEmpty(blog.tags())}">
+                <a class="tag-chip" th:each="t : ${blog.tags()}" th:href="@{/blogs(tag_id=${t.id()})}" th:text="${t.name()}">Java</a>
+            </span>
+        </div>
+        <div class="blog-body" th:utext="${bodyHtml}"></div>
+    </article>
+
+    <section class="comments-section" aria-labelledby="commentsHeading">
+        <h2 class="comments-heading" id="commentsHeading" th:text="|Comments (${#lists.size(comments)})|">Comments (0)</h2>
+        <div class="card comment-form-card">
+            <form id="commentForm" data-api-form data-form-kind="comment" data-method="POST"
+                  data-success-reload="true" data-success-message="Comment posted" novalidate
+                  th:attr="data-url=@{/api/blogs/{id}/comments(id=${blog.id()})}">
+                <div class="form-group" data-field-group="user_id">
+                    <label for="commentUser">Comment as <span class="req" aria-hidden="true">*</span></label>
+                    <select id="commentUser" name="user_id" required>
+                        <option value="">Select a user</option>
+                        <option th:each="u : ${users}" th:value="${u.id()}" th:text="${u.name()}">Jane Doe</option>
+                    </select>
+                    <div class="field-error" data-error-for="user_id" role="alert"></div>
+                </div>
+                <div class="form-group" data-field-group="body">
+                    <label for="commentBody">Comment <span class="req" aria-hidden="true">*</span></label>
+                    <textarea id="commentBody" name="body" rows="3" maxlength="1000" placeholder="Write a comment..." required></textarea>
+                    <div class="field-error" data-error-for="body" role="alert"></div>
+                </div>
+                <div class="alert alert-error" data-form-error role="alert" hidden></div>
+                <button type="submit" class="btn btn-primary">Post comment</button>
+            </form>
+        </div>
+
+        <div class="comment-list" th:if="${!#lists.isEmpty(comments)}">
+            <article class="card comment-item" th:each="c : ${comments}">
+                <div class="comment-head">
+                    <span class="comment-author" th:text="${c.userName()}">Jane Doe</span>
+                    <span class="comment-time" th:text="${c.timeAgo()}">5 minutes ago</span>
+                    <button type="button" class="link-action danger comment-delete" data-delete-trigger
+                            data-delete-type="comment" data-delete-mode="permanent" data-flash="Comment deleted"
+                            th:attr="data-delete-url=@{/api/comments/{id}(id=${c.id()})},data-delete-name=${c.userName()}">Delete</button>
+                </div>
+                <p class="comment-body" th:text="${c.body()}">Nice post!</p>
+            </article>
+        </div>
+        <p class="empty-comments" th:if="${#lists.isEmpty(comments)}">No comments yet. Be the first to comment.</p>
+    </section>
+</main>
+<div th:replace="~{fragments/components :: deleteDialog}"></div>
+</body>
+</html>

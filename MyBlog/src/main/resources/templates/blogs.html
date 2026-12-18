@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Blogs')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar('blogs')}"></header>
+<main class="container">
+    <div class="page-head">
+        <div>
+            <h1>Blogs</h1>
+            <p class="subtitle">Stories and updates from the MyBlog community.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/blogs/new}">+ New blog</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <form class="card filter-bar" method="get" th:action="@{/blogs}" role="search">
+        <div class="filter-field filter-grow">
+            <label for="q">Search titles</label>
+            <input type="text" id="q" name="q" th:value="${q}" placeholder="Search blog titles">
+        </div>
+        <div class="filter-field">
+            <label for="author_id">Author</label>
+            <select id="author_id" name="author_id">
+                <option value="">All authors</option>
+                <option th:each="a : ${authors}" th:value="${a.id()}" th:text="${a.name()}"
+                        th:selected="${authorId != null and authorId == a.id()}">Jane Doe</option>
+            </select>
+        </div>
+        <div class="filter-field">
+            <label for="category_id">Category</label>
+            <select id="category_id" name="category_id">
+                <option value="">All categories</option>
+                <option th:each="c : ${categories}" th:value="${c.id()}" th:text="${c.name()}"
+                        th:selected="${categoryId != null and categoryId == c.id()}">Technology</option>
+            </select>
+        </div>
+        <input type="hidden" name="tag_id" th:if="${tagId != null}" th:value="${tagId}">
+        <div class="filter-actions">
+            <button type="submit" class="btn btn-primary">Filter</button>
+            <a class="btn btn-ghost" th:href="@{/blogs}">Reset</a>
+        </div>
+    </form>
+
+    <div class="active-filter" th:if="${tagId != null}">
+        <span>Filtered by tag:</span>
+        <span class="tag-chip" th:text="${tagName != null ? tagName : '#' + tagId}">Java</span>
+        <a th:href="@{/blogs(q=${q},author_id=${authorId},category_id=${categoryId})}">Clear tag filter</a>
+    </div>
+
+    <div class="blog-grid" th:if="${!#lists.isEmpty(cards)}">
+        <article class="card blog-card" th:each="card : ${cards}">
+            <span class="category-label blog-card-top" th:if="${card.categoryName() != null}" th:text="${card.categoryName()}">Technology</span>
+            <h2 class="blog-card-title"><a th:href="@{/blogs/{id}(id=${card.id()})}" th:text="${card.title()}">Blog title</a></h2>
+            <p class="blog-card-desc" th:text="${card.shortDescription()}">Short description</p>
+            <div class="blog-card-meta">
+                <span class="meta-author" th:text="${card.authorName()}">Jane Doe</span>
+                <span aria-hidden="true">&middot;</span>
+                <span th:text="${card.dateLabel()}">Dec 12, 2026</span>
+            </div>
+            <div class="blog-card-actions">
+                <a class="link-action" th:href="@{/blogs/{id}/edit(id=${card.id()})}">Edit</a>
+                <button type="button" class="link-action danger" data-delete-trigger
+                        data-delete-type="blog" data-delete-mode="soft" data-flash="Blog moved to trash"
+                        th:attr="data-delete-url=@{/api/blogs/{id}(id=${card.id()})},data-delete-name=${card.title()}">Delete</button>
+            </div>
+        </article>
+    </div>
+
+    <div class="card empty-card" th:if="${#lists.isEmpty(cards)}">
+        <p class="empty-state">No blogs found</p>
+    </div>
+
+    <div th:replace="~{fragments/layout :: pager(${pager})}"></div>
+</main>
+<div th:replace="~{fragments/components :: deleteDialog}"></div>
+</body>
+</html>

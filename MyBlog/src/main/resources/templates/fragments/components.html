@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Reusable status badge: green for Active, grey for Inactive and "No status". -->
+<span th:fragment="statusBadge(name)" class="badge"
+      th:classappend="${name == 'Active'} ? 'badge-active' : 'badge-neutral'"
+      th:text="${name != null ? name : 'No status'}">Active</span>
+
+<!-- Reusable delete confirmation dialog (driven by static/js/app.js). -->
+<dialog th:fragment="deleteDialog" id="deleteDialog" class="dialog" aria-labelledby="deleteDialogTitle">
+    <div class="dialog-box">
+        <h2 class="dialog-title" id="deleteDialogTitle" data-dialog-title>Delete item?</h2>
+        <p class="dialog-message" data-dialog-message></p>
+        <p class="dialog-error" data-dialog-error role="alert" hidden></p>
+        <div class="dialog-actions">
+            <button type="button" class="btn btn-secondary" data-dialog-cancel>Cancel</button>
+            <button type="button" class="btn btn-danger" data-dialog-confirm>Delete</button>
+        </div>
+    </div>
+</dialog>
+
+</body>
+</html>

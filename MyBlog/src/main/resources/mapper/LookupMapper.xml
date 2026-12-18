@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.myblog.mapper.LookupMapper">
+
+    <select id="findAllStatuses" resultType="com.myblog.model.IdName">
+        SELECT id, name FROM statuses ORDER BY id ASC
+    </select>
+
+    <select id="countStatusById" resultType="int">
+        SELECT COUNT(*) FROM statuses WHERE id = #{id}
+    </select>
+
+    <select id="findAllCategories" resultType="com.myblog.model.IdName">
+        SELECT id, name FROM categories ORDER BY name ASC, id ASC
+    </select>
+
+    <select id="countCategoryById" resultType="int">
+        SELECT COUNT(*) FROM categories WHERE id = #{id}
+    </select>
+
+    <select id="findAllTags" resultType="com.myblog.model.IdName">
+        SELECT id, name FROM tags ORDER BY name ASC, id ASC
+    </select>
+
+    <select id="findTagById" resultType="com.myblog.model.IdName">
+        SELECT id, name FROM tags WHERE id = #{id}
+    </select>
+</mapper>

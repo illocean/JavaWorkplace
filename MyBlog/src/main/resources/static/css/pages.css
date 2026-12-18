@@ -1,0 +1,14 @@
+/* MyBlog - page specific additions */
+.form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+@media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+.has-error .editor { border-color: var(--danger); background: #fffafa; }
+.head-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.back-link { font-weight: 600; font-size: 14px; color: var(--muted); }
+.back-link:hover { color: var(--primary-dark); text-decoration: none; }
+.form-actions .btn { min-width: 130px; }
+.form-card .form-group:last-of-type { margin-bottom: 6px; }
+.comment-form-card .alert { margin: 12px 0 0; }
+.blog-card-top.category-label { align-self: flex-start; }
+.detail-tags .tag-chip { text-decoration: none; }
+.trash-section .data-table td { vertical-align: middle; }
+button.btn { line-height: 1.2; }

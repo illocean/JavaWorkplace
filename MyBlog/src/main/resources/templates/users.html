@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Users')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar('users')}"></header>
+<main class="container">
+    <div class="page-head">
+        <div>
+            <h1>Users</h1>
+            <p class="subtitle">Manage the people who write on MyBlog.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/users/new}">+ Add user</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <form class="card filter-bar" method="get" th:action="@{/users}" role="search">
+        <div class="filter-field filter-grow">
+            <label for="q">Search</label>
+            <input type="text" id="q" name="q" th:value="${q}" placeholder="Search by name or email">
+        </div>
+        <div class="filter-field">
+            <label for="status_id">Status</label>
+            <select id="status_id" name="status_id">
+                <option value="">All statuses</option>
+                <option th:each="s : ${statuses}" th:value="${s.id()}" th:text="${s.name()}"
+                        th:selected="${statusId != null and statusId == s.id()}">Active</option>
+            </select>
+        </div>
+        <div class="filter-actions">
+            <button type="submit" class="btn btn-primary">Filter</button>
+            <a class="btn btn-ghost" th:href="@{/users}">Reset</a>
+        </div>
+    </form>
+
+    <div class="card table-card">
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Blogs</th>
+                        <th class="col-actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(rows)}">
+                        <td colspan="5" class="empty-state">No users found</td>
+                    </tr>
+                    <tr th:each="row : ${rows}">
+                        <td class="cell-strong" th:text="${row.name()}">Jane Doe</td>
+                        <td th:text="${row.email()}">jane@example.com</td>
+                        <td><span th:replace="~{fragments/components :: statusBadge(${row.statusName()})}"></span></td>
+                        <td><span class="count-pill" th:text="${row.blogCountLabel()}">2 posts</span></td>
+                        <td class="col-actions">
+                            <a class="link-action" th:href="@{/users/{id}/edit(id=${row.id()})}">Edit</a>
+                            <button type="button" class="link-action danger" data-delete-trigger
+                                    data-delete-type="user" data-delete-mode="soft" data-flash="User moved to trash"
+                                    th:attr="data-delete-url=@{/api/users/{id}(id=${row.id()})},data-delete-name=${row.name()}">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: pager(${pager})}"></div>
+</main>
+<div th:replace="~{fragments/components :: deleteDialog}"></div>
+</body>
+</html>

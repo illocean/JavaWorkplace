@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar('')}"></header>
+<main class="container">
+    <div class="error-page">
+        <div class="error-code" th:text="${status != null ? status : 'Error'}">404</div>
+        <h1 th:text="${status != null and status == 404} ? 'Page not found' : 'Something went wrong'">Page not found</h1>
+        <p th:text="${status != null and status == 404} ? 'The page you are looking for does not exist or was moved.' : 'An unexpected error occurred. Please try again.'">The page could not be found.</p>
+        <a class="btn btn-primary" th:href="@{/users}">Back to Users</a>
+    </div>
+</main>
+</body>
+</html>

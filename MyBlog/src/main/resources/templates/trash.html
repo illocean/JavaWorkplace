@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Trash')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar('trash')}"></header>
+<main class="container">
+    <div class="page-head">
+        <div>
+            <h1>Trash</h1>
+            <p class="subtitle">Deleted users and blogs. Restore them or remove them permanently.</p>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <section class="card trash-section" aria-labelledby="trashUsersHeading">
+        <div class="trash-head">
+            <h2 id="trashUsersHeading">Users</h2>
+            <span class="trash-count" th:text="|${#lists.size(trashUsers)} in Trash|">0 in Trash</span>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Deleted</th>
+                        <th class="col-actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(trashUsers)}">
+                        <td colspan="3" class="empty-state">No users in Trash</td>
+                    </tr>
+                    <tr th:each="u : ${trashUsers}">
+                        <td class="cell-strong" th:text="${u.name()}">Jane Doe</td>
+                        <td class="deleted-ago" th:text="${u.deletedAgo()}">5 minutes ago</td>
+                        <td class="col-actions">
+                            <button type="button" class="link-action" data-flash="User restored"
+                                    th:attr="data-restore-url=@{/api/trash/users/{id}/restore(id=${u.id()})},data-restore-target=@{/users}">Restore</button>
+                            <button type="button" class="link-action danger" data-delete-trigger
+                                    data-delete-type="user" data-delete-mode="permanent" data-flash="User permanently deleted"
+                                    th:attr="data-delete-url=@{/api/trash/users/{id}(id=${u.id()})},data-delete-name=${u.name()}">Delete forever</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card trash-section" aria-labelledby="trashBlogsHeading">
+        <div class="trash-head">
+            <h2 id="trashBlogsHeading">Blogs</h2>
+            <span class="trash-count" th:text="|${#lists.size(trashBlogs)} in Trash|">0 in Trash</span>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Deleted</th>
+                        <th class="col-actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(trashBlogs)}">
+                        <td colspan="4" class="empty-state">No blogs in Trash</td>
+                    </tr>
+                    <tr th:each="b : ${trashBlogs}">
+                        <td class="cell-strong" th:text="${b.title()}">Blog title</td>
+                        <td class="author-name" th:text="${b.authorName()}">Jane Doe</td>
+                        <td class="deleted-ago" th:text="${b.deletedAgo()}">5 minutes ago</td>
+                        <td class="col-actions">
+                            <button type="button" class="link-action" data-flash="Blog restored"
+                                    th:attr="data-restore-url=@{/api/trash/blogs/{id}/restore(id=${b.id()})},data-restore-target=@{/blogs}">Restore</button>
+                            <button type="button" class="link-action danger" data-delete-trigger
+                                    data-delete-type="blog" data-delete-mode="permanent" data-flash="Blog permanently deleted"
+                                    th:attr="data-delete-url=@{/api/trash/blogs/{id}(id=${b.id()})},data-delete-name=${b.title()}">Delete forever</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<div th:replace="~{fragments/components :: deleteDialog}"></div>
+</body>
+</html>

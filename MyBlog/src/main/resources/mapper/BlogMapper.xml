@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.myblog.mapper.BlogMapper">
+
+    <resultMap id="blogRowMap" type="com.myblog.model.BlogRow">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="authorName" column="author_name"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="categoryName" column="category_name"/>
+        <result property="title" column="title"/>
+        <result property="description" column="description"/>
+        <result property="body" column="body"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="deletedAt" column="deleted_at"/>
+    </resultMap>
+
+    <sql id="blogFilters">
+        <where>
+            b.deleted_at IS NULL
+            <if test="q != null and q != ''">
+                AND LOWER(b.title) LIKE CONCAT('%', LOWER(#{q}), '%')
+            </if>
+            <if test="authorId != null">
+                AND b.user_id = #{authorId}
+            </if>
+            <if test="categoryId != null">
+                AND b.category_id = #{categoryId}
+            </if>
+            <if test="tagId != null">
+                AND EXISTS (SELECT 1 FROM blog_tag bt WHERE bt.blog_id = b.id AND bt.tag_id = #{tagId})
+            </if>
+        </where>
+    </sql>
+
+    <select id="search" resultMap="blogRowMap">
+        SELECT b.id, b.user_id, u.name AS author_name, b.category_id, c.name AS category_name,
+               b.title, b.description, b.created_at
+        FROM blogs b
+        JOIN users u ON u.id = b.user_id
+        LEFT JOIN categories c ON c.id = b.category_id
+        <include refid="blogFilters"/>
+        ORDER BY b.created_at DESC, b.id DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="countSearch" resultType="long">
+        SELECT COUNT(*)
+        FROM blogs b
+        <include refid="blogFilters"/>
+    </select>
+
+    <select id="findActiveById" resultMap="blogRowMap">
+        SELECT b.id, b.user_id, u.name AS author_name, b.category_id, c.name AS category_name,
+               b.title, b.description, b.body, b.created_at, b.deleted_at
+        FROM blogs b
+        JOIN users u ON u.id = b.user_id
+        LEFT JOIN categories c ON c.id = b.category_id
+        WHERE b.id = #{id} AND b.deleted_at IS NULL
+    </select>
+
+    <select id="countActiveById" resultType="int">
+        SELECT COUNT(*) FROM blogs WHERE id = #{id} AND deleted_at IS NULL
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO blogs (user_id, category_id, title, description, body, created_at)
+        VALUES (#{userId}, #{categoryId}, #{title}, #{description}, #{body}, #{createdAt})
+    </insert>
+
+    <update id="update">
+        UPDATE blogs
+        SET user_id = #{userId}, category_id = #{categoryId}, title = #{title},
+            description = #{description}, body = #{body}
+        WHERE id = #{id} AND deleted_at IS NULL
+    </update>
+
+    <update id="softDelete">
+        UPDATE blogs
+        SET deleted_at = #{deletedAt}
+        WHERE id = #{id} AND deleted_at IS NULL
+    </update>
+
+    <select id="findTagsByBlogId" resultType="com.myblog.model.IdName">
+        SELECT t.id, t.name
+        FROM tags t
+        JOIN blog_tag bt ON bt.tag_id = t.id
+        WHERE bt.blog_id = #{blogId}
+        ORDER BY t.name ASC, t.id ASC
+    </select>
+
+    <delete id="deleteBlogTags">
+        DELETE FROM blog_tag WHERE blog_id = #{blogId}
+    </delete>
+
+    <insert id="insertBlogTags">
+        INSERT INTO blog_tag (blog_id, tag_id)
+        VALUES
+        <foreach collection="tagIds" item="tagId" separator=",">
+            (#{blogId}, #{tagId})
+        </foreach>
+    </insert>
+
+    <select id="countExistingTags" resultType="int">
+        SELECT COUNT(*) FROM tags
+        WHERE id IN
+        <foreach collection="tagIds" item="tagId" open="(" separator="," close=")">
+            #{tagId}
+        </foreach>
+    </select>
+</mapper>

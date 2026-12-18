@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar('users')}"></header>
+<main class="container">
+    <div class="page-head">
+        <div>
+            <h1 th:text="${pageTitle}">Add user</h1>
+            <p class="subtitle" th:text="${subtitle}">Add a new user to MyBlog.</p>
+        </div>
+    </div>
+
+    <div class="card form-card narrow-form">
+        <form id="userForm" data-api-form data-form-kind="user" novalidate
+              th:attr="data-method=${apiMethod},data-url=${apiUrl},data-success-message=${successMessage}"
+              data-success-url="/users">
+            <div class="form-group" data-field-group="name">
+                <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" maxlength="255" th:value="${name}" autocomplete="off" required>
+                <div class="field-error" data-error-for="name" role="alert"></div>
+            </div>
+            <div class="form-group" data-field-group="email">
+                <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="email" name="email" maxlength="255" th:value="${email}" autocomplete="off" required>
+                <div class="field-error" data-error-for="email" role="alert"></div>
+            </div>
+            <div class="form-group" data-field-group="status_id">
+                <label for="status_id">Status</label>
+                <select id="status_id" name="status_id">
+                    <option value="">No status</option>
+                    <option th:each="s : ${statuses}" th:value="${s.id()}" th:text="${s.name()}"
+                            th:selected="${statusId != null and statusId == s.id()}">Active</option>
+                </select>
+                <div class="field-error" data-error-for="status_id" role="alert"></div>
+            </div>
+            <div class="alert alert-error" data-form-error role="alert" hidden></div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" th:text="${submitLabel}">Save user</button>
+                <a class="btn btn-secondary" th:href="@{/users}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

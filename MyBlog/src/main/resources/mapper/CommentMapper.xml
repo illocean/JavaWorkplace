@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.myblog.mapper.CommentMapper">
+
+    <resultMap id="commentRowMap" type="com.myblog.model.CommentRow">
+        <id property="id" column="id"/>
+        <result property="blogId" column="blog_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="userName" column="user_name"/>
+        <result property="body" column="body"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="findByBlogId" resultMap="commentRowMap">
+        SELECT c.id, c.blog_id, c.user_id, u.name AS user_name, c.body, c.created_at
+        FROM comments c
+        JOIN users u ON u.id = c.user_id
+        WHERE c.blog_id = #{blogId}
+        ORDER BY c.created_at DESC, c.id DESC
+    </select>
+
+    <select id="findById" resultMap="commentRowMap">
+        SELECT c.id, c.blog_id, c.user_id, u.name AS user_name, c.body, c.created_at
+        FROM comments c
+        JOIN users u ON u.id = c.user_id
+        WHERE c.id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO comments (blog_id, user_id, body, created_at)
+        VALUES (#{blogId}, #{userId}, #{body}, #{createdAt})
+    </insert>
+
+    <delete id="deleteById">
+        DELETE FROM comments WHERE id = #{id}
+    </delete>
+</mapper>

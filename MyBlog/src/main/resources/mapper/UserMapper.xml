@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.myblog.mapper.UserMapper">
+
+    <resultMap id="userRowMap" type="com.myblog.model.UserRow">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="email" column="email"/>
+        <result property="statusId" column="status_id"/>
+        <result property="statusName" column="status_name"/>
+        <result property="blogCount" column="blog_count"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="deletedAt" column="deleted_at"/>
+    </resultMap>
+
+    <sql id="userColumns">
+        u.id, u.name, u.email, u.status_id, s.name AS status_name, u.created_at, u.deleted_at,
+        (SELECT COUNT(*) FROM blogs b WHERE b.user_id = u.id AND b.deleted_at IS NULL) AS blog_count
+    </sql>
+
+    <sql id="userFilters">
+        <where>
+            u.deleted_at IS NULL
+            <if test="q != null and q != ''">
+                AND (LOWER(u.name) LIKE CONCAT('%', LOWER(#{q}), '%')
+                    OR LOWER(u.email) LIKE CONCAT('%', LOWER(#{q}), '%'))
+            </if>
+            <if test="statusId != null">
+                AND u.status_id = #{statusId}
+            </if>
+        </where>
+    </sql>
+
+    <select id="search" resultMap="userRowMap">
+        SELECT <include refid="userColumns"/>
+        FROM users u
+        LEFT JOIN statuses s ON s.id = u.status_id
+        <include refid="userFilters"/>
+        ORDER BY u.id ASC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="countSearch" resultType="long">
+        SELECT COUNT(*)
+        FROM users u
+        <include refid="userFilters"/>
+    </select>
+
+    <select id="findActiveById" resultMap="userRowMap">
+        SELECT <include refid="userColumns"/>
+        FROM users u
+        LEFT JOIN statuses s ON s.id = u.status_id
+        WHERE u.id = #{id} AND u.deleted_at IS NULL
+    </select>
+
+    <select id="countByEmail" resultType="int">
+        SELECT COUNT(*)
+        FROM users
+        WHERE LOWER(email) = LOWER(#{email})
+        <if test="excludeId != null">
+            AND id != #{excludeId}
+        </if>
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO users (name, email, status_id, created_at)
+        VALUES (#{name}, #{email}, #{statusId}, #{createdAt})
+    </insert>
+
+    <update id="update">
+        UPDATE users
+        SET name = #{name}, email = #{email}, status_id = #{statusId}
+        WHERE id = #{id} AND deleted_at IS NULL
+    </update>
+
+    <update id="softDelete">
+        UPDATE users
+        SET deleted_at = #{deletedAt}
+        WHERE id = #{id} AND deleted_at IS NULL
+    </update>
+
+    <select id="findOptions" resultType="com.myblog.model.IdName">
+        SELECT id, name
+        FROM users
+        WHERE deleted_at IS NULL
+        ORDER BY name ASC, id ASC
+    </select>
+
+    <select id="countActiveById" resultType="int">
+        SELECT COUNT(*) FROM users WHERE id = #{id} AND deleted_at IS NULL
+    </select>
+</mapper>
