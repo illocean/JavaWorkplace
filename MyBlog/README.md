@@ -4,7 +4,6 @@ MyBlog is a Spring Boot 3 web application for managing users, blogs, comments an
 (recycle bin). It exposes a JSON REST API (testable with Postman) and a server-rendered web UI.
 
 - **Backend:** Spring Boot 3.5.16, Java 17, Maven, MyBatis 3, MySQL 8
-- **Web UI:** Thymeleaf templates + plain JavaScript (no external JS/CSS libraries or CDNs)
 - **HTML sanitization:** jsoup (`Safelist.relaxed` plus `s`, `strike`, `del`, `ins`, `u`, `hr`)
 - **Tests:** JUnit 5 + Spring Boot Test + MockMvc
 
@@ -209,13 +208,11 @@ src/main/java/com/myblog
   model/          database row models (not returned by controllers)
   service/        business rules, validation, sanitization
   web/api/        REST controllers and the global API exception handler
-  web/ui/         Thymeleaf page controllers, view models and formatting helpers
 src/main/resources
   application.properties   datasource, MyBatis, Jackson (snake_case)
   schema.sql, data.sql     idempotent schema creation and sample lookups
   mapper/*.xml             MyBatis SQL (filtering and pagination in SQL)
   static/css, static/js    UI styles and behavior
-  templates/               Thymeleaf pages, fragments (layout, badges, delete dialog) and error page
 src/test/java/com/myblog     integration tests
 postman/                     Postman collection
 ```
